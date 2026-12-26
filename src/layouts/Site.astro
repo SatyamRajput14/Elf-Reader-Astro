@@ -1,0 +1,80 @@
+---
+import Header from '../components/Header.astro';
+import Library from '../components/Library.astro';
+import Reader from '../components/Reader.astro';
+import Guide from '../components/Guide.astro';
+import '@fontsource-variable/newsreader/index.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/dm-sans/index.css';
+import {lakeSet,lakeSizes} from '../data/preview-image.js';
+import '../styles/base.css';
+import '../styles/guides.css';
+import '../styles/metrics.css';
+import '../styles/fonts.css';
+import regular from '../fonts/display.woff2?url';
+import italic from '../fonts/italic.woff2?url';
+import sans from '../fonts/sans.woff2?url';
+import { home } from '../data/guides.js';
+const { guide = home } = Astro.props;
+const { title, description } = guide;
+const siteInfo = {
+  '@type': 'WebSite',
+  name: 'Elf Reader',
+  alternateName: 'ElfReader',
+  description: home.description,
+  url: Astro.site?.href,
+  inLanguage: 'en'
+};
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#fbf5ec"/>
+  {!guide.info && guide.slug!=='faq' && <link rel="preload" as="image" type="image/avif" imagesrcset={lakeSet} imagesizes={lakeSizes} fetchpriority="high"/>}
+  {(guide.info || guide.slug==="faq" ? [regular,sans] : [regular,sans,italic]).map(href=><link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous"/>)}
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  {canonical && <link rel="canonical" href={canonical.href}/>}
+  {canonical && <link rel="sitemap" type="application/xml" href={new URL('/sitemap.xml', Astro.site).href}/>}
+  <meta property="og:site_name" content="Elf Reader"/>
+  <meta name="robots" content="max-image-preview:large"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:type" content="website"/>
+  {canonical && <meta property="og:url" content={canonical.href}/>}
+  <link rel="icon" type="image/png" sizes="64x64" href="/icons/elf-64.png"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/elf-180.png"/>
+  {guide.slug==='faq' && <link rel="stylesheet" href="/css/faq.css"/>}
+  {guide.info && <link rel="stylesheet" href="/css/info.css"/>}
+  <meta name="twitter:card" content="summary_large_image"/>
+  {canonical && <meta property="og:image" content={new URL('/sample/lake.webp', Astro.site).href}/>}
+  {canonical && <meta property="og:image:alt" content="A red canoe on a mountain lake at sunrise"/>}
+  {canonical && <meta name="twitter:image" content={new URL('/sample/lake.webp', Astro.site).href}/>}
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    '@context':'https://schema.org','@type':guide.type || 'WebPage',name:title,description,url:canonical?.href,
+    inLanguage:'en',isPartOf:siteInfo,
+    about:{'@type':'WebApplication',name:'Elf Reader',description:home.description,image:new URL('/icons/elf-180.png', Astro.site).href,applicationCategory:'EducationalApplication',operatingSystem:'Any',url:Astro.site?.href,isAccessibleForFree:true}
+  })}/>
+  {!guide.slug && Astro.site && <script is:inline type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org',...siteInfo})}/>}
+
+</head>
+<body class="at-home showcasing">
+  <Header/>
+  <main id="home" aria-labelledby="guide-title">
+    <Guide guide={guide}/>
+    <div id="library-view" data-nosnippet hidden><Library/></div>
+  </main>
+  <Reader/>
+  <aside id="metrics-choice" role="region" aria-label="Analytics cookies" hidden>
+    <div><strong>Help improve Elf Reader?</strong> Optional Google Analytics cookies measure page visits, feature use and reading time. PDF names, text and notes stay private. <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a></div>
+    <button type="button" value="no">Decline</button>
+    <button type="button" value="yes">Accept</button>
+  </aside>
+  <script>
+    import '../scripts/start.js';
+  </script>
+</body>
+</html>

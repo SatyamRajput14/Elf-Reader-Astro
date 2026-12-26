@@ -1,0 +1,46 @@
+:root{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#26392e;background:#f2f3ed;--green:#314d3b;--border:#d4d9cf}
+*{box-sizing:border-box}
+body{margin:0}
+button,input,select{font:inherit}
+button{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:inherit;background:transparent;border-radius:9px;font-size:14px;font-weight:550;padding:9px 12px}
+button:active{scale:.97}
+button:disabled{opacity:.3;cursor:default}
+main{max-width:1900px;margin:auto;padding:0 clamp(14px,3vw,54px);display:flex;flex-direction:column;height:calc(100dvh - 66px);min-height:470px}
+h2{margin:0;font:29px Georgia,serif}
+.dragover{outline:3px dashed #5c865a;outline-offset:-8px}
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:none;min-height:0;height:auto;padding:0}
+[hidden]{display:none!important}
+#home{display:block;overflow:auto;overscroll-behavior:contain;background:#f8f8f4}
+:root {
+  --editorial: Baskerville, "Baskerville Old Face", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --ground: #f6eddf; --surface: #fbf5ec; --paper: #fffaf3; --ink: #29241d; --accent: #705337;
+  --muted: color-mix(in srgb, var(--ink) 73%, var(--ground));
+  --border: color-mix(in srgb, var(--ink) 24%, var(--surface));
+  --hover: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --track: color-mix(in srgb, var(--accent) 23%, var(--paper));
+  color: var(--ink); background: var(--ground); color-scheme: light;
+}
+:root[data-theme=forest] { --ground:#dee7dc; --surface:#edf2ea; --paper:#f7faf3; --ink:#202e25; --accent:#42654d }
+:root[data-theme=mist] { --ground:#dae8eb; --surface:#edf4f5; --paper:#f6fbfc; --ink:#202f37; --accent:#3c6271 }
+:root[data-theme=night] { --ground:#1e2028; --surface:#272a34; --paper:#303440; --ink:#f3ede4; --accent:#d4c1a0 }
+:root[data-theme=custom] {
+  --ground:color-mix(in srgb,var(--custom-bg) 38%,#fffcf7);
+  --surface:color-mix(in srgb,var(--custom-bg) 18%,#fff);
+  --paper:color-mix(in srgb,var(--custom-bg) 9%,#fff);
+  --ink:color-mix(in srgb,var(--custom-bg) 18%,#171714);
+  --accent:color-mix(in srgb,var(--custom-bg) 40%,#25221e);
+}
+:root[data-theme=custom][data-dark=true] {
+  --ground:color-mix(in srgb,var(--custom-bg) 36%,#161819);
+  --surface:color-mix(in srgb,var(--custom-bg) 50%,#252727);
+  --paper:color-mix(in srgb,var(--custom-bg) 56%,#353736);
+  --ink:color-mix(in srgb,var(--custom-bg) 8%,#fffcf7);
+  --accent:color-mix(in srgb,var(--custom-bg) 20%,#f9ebd5);
+}
+:root[data-dark=true] { color-scheme:dark }
+body,#home { background:var(--ground); color:var(--ink) }
+.background-option input:focus-visible+.background-chip,button:focus-visible,input:focus-visible,select:focus-visible,.dragover { outline-color:var(--accent) }
+header{background:var(--surface)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

@@ -1,0 +1,86 @@
+---
+import elf from '../images/elf-40.webp?url';
+import elfRetina from '../images/elf-80.webp?url';
+import { guides } from '../data/guides.js';
+import Icon from './Glyph.astro';
+import FAQ from './FAQ.astro';
+import Info from './Info.astro';
+import { pages } from '../data/pages.js';
+import Preview from './Preview.astro';
+const {guide}=Astro.props;
+const android=guide.slug==='android';
+const navigation = [
+ ['book','Page turns','Flip one page or read two side by side.',guides[0]],
+ ['pen','Highlights','Mark a line and find it again.',guides[2]],
+ ['moon','Dark mode','Dim the page for night reading.',guides[1]],
+ ['scan','Text recognition','Select words on scanned pages.',guides[3]]
+];
+const topics=['How to turn a PDF into a flipbook','How to read a PDF in dark mode','How to highlight a PDF','How to select scanned text','Read a PDF in your Android browser'];
+const topic=topics[guides.findIndex(g=>g.slug===guide.slug)] || 'How to read a PDF like a book';
+---
+<article id="guide" data-slug={guide.slug}>
+  <div class="mast">
+    <div class="wrap mast-row">
+      <a class="wordmark" href="/"><img src="/icons/elf-64.png" srcset={elf+" 1x, "+elfRetina+" 2x"} width="38" height="38" alt=""/>Elf Reader</a>
+      <nav aria-label="Main" class="site-links">
+        <a href="/pdf-to-flipbook/">PDF to Flipbook</a>
+        <details class="tools-menu">
+          <summary>Reading tools <Icon name="down" size={14}/></summary>
+          <div>{navigation.slice(1).map(([icon,,,g])=><a href={'/'+g.slug+'/'}><Icon name={icon} size={18}/>{g.label}</a>)}</div>
+        </details>
+        <a href="/android/">Android</a>
+        <a href="/faq/" aria-current={guide.slug==='faq'?'page':undefined}>FAQ</a>
+      </nav>
+      <div class="quick">
+        <button id="night-preview" aria-label="Switch to dark mode"><Icon name="moon"/><Icon name="sun"/></button>
+        <a href="/#home" id="show-library"><Icon name="library" size={19}/>My Library</a>
+        <details class="tools-menu mobile-links">
+          <summary aria-label="Explore Elf Reader"><Icon name="menu"/></summary>
+          <div>{guides.map(g=><a href={'/'+g.slug+'/'}>{g.label}</a>)}<a href="/faq/">FAQ</a></div>
+        </details>
+      </div>
+    </div>
+  </div>
+  {guide.info ? <Info page={guide}/> : guide.slug==='faq' ? <FAQ/> : <>
+  <section class="intro wrap">
+    <div class="pitch">
+      {android && <div class="apk-status"><Icon name="phone" size={17}/>APK download <strong>Coming soon</strong></div>}
+      <h1 id="guide-title">{guide.heading}{" "}<br/><em>{guide.accent}</em></h1>
+      <p>{guide.intro}</p>
+      <div class="hero-actions">
+        <button id="try-file"><Icon name="upload" size={20}/>{android?"Open PDF in browser":"Open PDF"}</button>
+        <a id="try-demo" href="#read/elf-lake-post"><Icon name="book" size={20}/>Read sample</a>
+      </div>
+      <div class="private"><Icon name="lock" size={15}/>Your PDF stays on your device.</div>
+    </div>
+    <Preview slug={guide.slug}/>
+  </section>
+  <nav aria-label="Reader features" class="feature-band">
+    <div class="wrap feature-grid">
+      {navigation.map(([icon,title,summary,g])=>
+        <a href={'/'+g.slug+'/'}><Icon name={icon} size={29}/><div><strong>{title}</strong><span>{summary}</span></div></a>)}
+    </div>
+  </nav>
+  <section class="wrap instructions">
+    <h2>{topic}</h2>
+    {guide.slug==='pdf-to-flipbook' && <p>For a novel or a textbook, <a href="/">read your PDF like a book</a> and keep your place. For a magazine, use a wide screen to see photos that span two pages.</p>}
+    {!guide.slug && <p>Want to see facing pages? Try the <a href="/pdf-to-flipbook/">PDF to flipbook reader</a> with a magazine or an illustrated book.</p>}
+    <ol>{guide.steps.map(([heading,copy],i)=><li><span>0{i+1}</span><h3>{heading}</h3><p>{copy}</p></li>)}</ol>
+    {guide.note && <p>{guide.note}</p>}
+  </section>
+  <section class="wrap answers">
+    <h2>Questions & answers</h2>
+    <div>{guide.faq.map(([question,answer])=><details><summary>{question}<Icon name="down" size={18}/></summary><p>{answer}</p></details>)}</div>
+  </section>
+  </>}
+  <div class="wrap end-links">
+    <a href="/">Elf Reader</a>
+    <nav aria-label="Reading guides">
+      {guides.map(g=><a href={'/'+g.slug+'/'}>{g.label}</a>)}<a href="/faq/">FAQ</a>
+    </nav>
+    <nav aria-label="About and policies">
+      {pages.map(p=><a href={'/'+p.slug+'/'} aria-current={p.slug===guide.slug?'page':undefined}>{p.label}</a>)}
+      <button type="button" id="metrics-settings">Cookie settings</button>
+    </nav>
+  </div>
+</article>

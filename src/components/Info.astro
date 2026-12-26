@@ -1,0 +1,77 @@
+---
+import Icon from './Glyph.astro';
+import { email } from '../data/pages.js';
+const { page } = Astro.props;
+const reasons = [
+  ['book','Reading help','Tell us what you were trying to do and where you got stuck.'],
+  ['scan','Report a problem','Include your device, browser and the steps that caused the problem.'],
+  ['pen','Suggest a feature','What would make reading or studying easier for you?'],
+  ['lock','Privacy request','Ask about your data or a message you sent us.']
+];
+const mail = subject => 'mailto:'+email+'?subject='+encodeURIComponent('Elf Reader – '+subject);
+---
+<div class="wrap info">
+  {page.slug==='about-us' ? <>
+    <section class="info-story">
+      <div>
+        <h1 id="guide-title">About <em>us</em></h1>
+        <p class="lead">Elf Reader started with a simple question. Why can’t reading a PDF feel more like opening a book?</p>
+        <p>We wanted to turn a page, mark a sentence and come back to it later. That’s the idea behind this little reading room in your browser.</p>
+        <a class="info-button" href="/#read/elf-lake-post"><Icon name="book" size={20}/>Read the sample</a>
+      </div>
+      <div class="story-art"><img alt="A red canoe on a mountain lake" src="/sample/lake.webp" width="810" height="1080" srcset="/sample/lake-540.webp 540w, /sample/lake.webp 810w" sizes="(max-width:780px) 94vw, 420px"/></div>
+    </section>
+    <div class="info-rows">
+      <section><h2>For the way you read</h2><div>
+        <p>Open a textbook on your laptop and see two pages side by side. On a phone, turn one page at a time. Switch to <a href="/pdf-dark-mode/">dark mode</a> when the room gets quiet.</p>
+        <p>Studying for an exam? <a href="/pdf-highlighter/">Highlight a passage</a> and find it again from the Highlights panel. If the page is a scan, try <a href="/pdf-ocr/">text recognition</a> first.</p>
+      </div></section>
+      <section><h2>A personal library</h2><div>
+        <p>Your PDF opens on your device. Your browser remembers your place, so you can pick up where you left off without an account.</p>
+        <p><a href="/privacy-policy/">How your library is stored</a></p>
+      </div></section>
+      <section><h2>Help shape Elf Reader</h2><div>
+        <p>If a page is hard to read or a tool gets in your way, <a href="/contact-us/">tell us about it</a>. Knowing which tool you used and what happened helps us understand the problem.</p>
+      </div></section>
+    </div>
+  </> : page.slug==='contact-us' ? <>
+    <section class="contact-head">
+      <svg class="envelope" viewBox="0 0 96 76" width="94" height="74" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 32 45 5q3-2 6 0l36 27v34H9Z" fill="var(--soft)"/>
+        <rect x="20" y="12" width="56" height="52" rx="3" fill="var(--bg)"/>
+        <path d="M32 25h32M32 32h24" opacity=".6"/>
+        <path d="M9 32 47 54 87 32v32q0 5-5 5H14q-5 0-5-5Z" fill="var(--soft)"/>
+        <path d="m10 67 29-18m47 18L57 49"/>
+        <path d="M77 1Q77 11 86 11Q77 11 77 21Q77 11 68 11Q77 11 77 1Z" fill="#bc8f4c" stroke="none"/>
+      </svg>
+      <h1 id="guide-title">Contact <em>us</em></h1>
+      <p class="lead">Need a hand with a PDF or have an idea for Elf Reader?</p>
+      <a class="info-button" href={'mailto:'+email}>{email}<Icon name="arrow" size={19}/></a>
+    </section>
+    <nav aria-label="Email by topic" class="contact-topics">
+      {reasons.map(([icon,title,help])=><a href={mail(title)}>
+        <span><Icon name={icon} size={23}/></span>
+        <div><h2>{title}</h2><p>{help}</p></div><Icon name="arrow" size={19}/>
+      </a>)}
+    </nav>
+    <div class="contact-note">
+      <p>Choose a topic to open your email app. Please leave out private PDFs and sensitive information.</p>
+      <p>For quick answers, <a href="/faq/">browse the FAQ</a>.</p>
+    </div>
+  </> : <>
+    <div class="policy-head">
+      <h1 id="guide-title">{page.slug==='privacy-policy' ? <>Privacy <em>Policy</em></> : <>Terms &amp; <em>Conditions</em></>}</h1>
+      <p class="lead">{page.lead}</p>
+      <p class="revision">Last updated <time datetime="2026-12-22">December 22, 2026</time></p>
+    </div>
+    <div class="info-rows">
+      {page.sections.map(([title,...copy])=><section>
+        <h2>{title}</h2><div>{copy.map(p=><p>{p}</p>)}</div>
+      </section>)}
+      <section><h2>Contact us</h2><div>
+        <p>Questions about {page.slug==='privacy-policy'?'your privacy':'these terms'}? Email <a href={mail(page.label)}>{email}</a>.</p>
+        <p>{page.slug==='privacy-policy'?<a href="/terms-and-conditions/">Read the Terms &amp; Conditions</a>:<a href="/privacy-policy/">Read the Privacy Policy</a>}</p>
+      </div></section>
+    </div>
+  </>}
+</div>

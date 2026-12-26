@@ -1,0 +1,9 @@
+---
+import Site from '../layouts/Site.astro';
+import { guides } from '../data/guides.js';
+import { pages } from '../data/pages.js';
+export function getStaticPaths() {
+  return [...guides, ...pages].map(guide=>({params:{feature:guide.slug},props:{guide}}));
+}
+---
+<Site guide={Astro.props.guide}/>

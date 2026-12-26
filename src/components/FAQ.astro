@@ -1,0 +1,80 @@
+---
+import Icon from './Glyph.astro';
+import {topics} from '../data/faq.js';
+const count = topics.reduce((sum, topic) => sum + topic.questions.length, 0);
+const filters = [
+  { id: 'all', label: 'All topics', icon: 'grid', count },
+  ...topics.map(t => ({ id:t.id, label:t.label, icon:t.icon, count:t.questions.length }))
+];
+---
+<div class="faq-wrap wrap">
+  <section class="faq-head">
+    <div class="book-mark" aria-hidden="true">
+      <svg viewBox="0 0 72 56" width="68" height="53" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+        <path d="M36 49C29 42 20 41 7 42V17L12 18V37Q26 36 36 46Q46 36 60 37V18L65 17V42Q47 41 36 49Z" fill="var(--soft)"/>
+        <path d="M12 19V12Q27 13 36 24Q45 13 60 12V19M36 24V46M17 20Q25 21 30 26M17 26Q25 27 30 32M55 20Q47 21 42 26M55 26Q47 27 42 32"/>
+        <path d="M36 1Q36 8 42 9Q36 10 36 17Q36 10 30 9Q36 8 36 1Z" fill="#b28a49" stroke="none"/>
+        <path d="m23 6 2 3m24-3-2 3" stroke="#b28a49"/>
+      </svg>
+    </div>
+    <h1 id="guide-title">Frequently asked <em>questions</em></h1>
+    <div class="faq-find" role="search" hidden>
+      <Icon name="search" size={21}/>
+      <input id="faq-search" type="search" autocomplete="off" placeholder="Search questions and answers" aria-label="Search questions and answers" aria-controls="faq-results"/>
+      <kbd aria-hidden="true">/</kbd>
+      <button type="button" id="clear-query" aria-label="Clear search" hidden><Icon name="close" size={19}/></button>
+    </div>
+  </section>
+  <div class="faq-grid">
+    <aside class="faq-filters" hidden>
+      <div class="topic-rail" role="group" aria-label="Filter by topic">
+        {filters.map(f=><button type="button" data-filter={f.id} aria-pressed={f.id==='all'} aria-controls="faq-results">
+          <Icon name={f.icon} size={19}/>{f.label}<span>{f.count}</span>
+        </button>)}
+      </div>
+      <label class="mobile-filter">
+        <Icon name="grid" size={18}/>
+        <select id="faq-topic" aria-label="Filter by topic" aria-controls="faq-results">
+          {filters.map(f=><option value={f.id}>{f.label} ({f.count})</option>)}
+        </select>
+        <Icon name="down" size={17}/>
+      </label>
+    </aside>
+    <div id="faq-results">
+      <div class="faq-status" role="status" aria-live="polite"></div>
+      {topics.map(topic=>
+        <section class="topic-group" data-topic={topic.id} aria-labelledby={'topic-'+topic.id}>
+          <h2 id={'topic-'+topic.id}>{topic.title}</h2>
+          {topic.questions.map(item=>
+            <details id={item.id} class="faq-item" data-terms={item.keywords}>
+              <summary>{item.question}<span aria-hidden="true"></span></summary>
+              <div class="faq-answer">
+                <p>{item.answer}</p>
+                <div class="answer-actions">
+                  <a href={item.href||topic.href}>{item.link||topic.link}<Icon name="arrow" size={15}/></a>
+                  {item.action==='file' ? <button type="button" class="answer-try" data-open-file><Icon name="upload" size={15}/>Open PDF</button>
+                  : item.action==='library' ? <a class="answer-try" href="/#home"><Icon name="library" size={15}/>My Library</a>
+                  : <a class="answer-try" href={(item.action==='night'?'/pdf-dark-mode/':'/')+'#read/elf-lake-post'}><Icon name="book" size={16}/>Try sample</a>}
+                  <a class="faq-permalink" href={'#'+item.id} aria-label={'Link to '+item.question} title="Copy link to this answer"><Icon name="link" size={17}/><span>Copy link</span></a>
+                </div>
+              </div>
+            </details>
+          )}
+        </section>
+      )}
+      <div id="faq-empty" hidden>
+        <h2>No matching questions</h2>
+        <p>Try a shorter search or look in all topics.</p>
+        <button type="button" id="reset-faq">Show all questions</button>
+      </div>
+    </div>
+  </div>
+  <section class="faq-try">
+    <h2>Ready to <em>read?</em></h2>
+    <div class="hero-actions">
+      <button id="try-file"><Icon name="upload" size={19}/>Open PDF</button>
+      <a id="try-demo" href="#read/elf-lake-post"><Icon name="book" size={19}/>Read sample</a>
+    </div>
+  </section>
+</div>
+<script type="module" is:inline src="/js/faq.js"></script>
